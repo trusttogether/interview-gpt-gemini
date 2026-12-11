@@ -1,0 +1,182 @@
+<Window x:Class="InterviewGptBridge.ProxyWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        Title="Network Connection"
+        Width="580"
+        SizeToContent="Height"
+        ResizeMode="NoResize"
+        WindowStartupLocation="CenterScreen"
+        Background="#151922"
+        Foreground="#F4F7FB"
+        Icon="Assets/main_icon.png">
+    <Grid Margin="20">
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto" />
+            <RowDefinition Height="Auto" />
+            <RowDefinition Height="Auto" />
+            <RowDefinition Height="Auto" />
+            <RowDefinition Height="Auto" />
+            <RowDefinition Height="Auto" />
+            <RowDefinition Height="Auto" />
+        </Grid.RowDefinitions>
+
+        <TextBlock Grid.Row="0"
+                   FontSize="20"
+                   FontWeight="SemiBold"
+                   Text="Network Connection" />
+
+        <TextBlock Grid.Row="1"
+                   Margin="0,8,0,0"
+                   Foreground="#AEB7C5"
+                   FontSize="12"
+                   TextWrapping="Wrap"
+                   Text="By default the Gemini window connects from this computer's own IP address. Route it through a proxy to keep it on one fixed address instead. Paste host:port or user:pass@host:port into Host if you have a full proxy string. Residential proxies that work in ixBrowser are often Type http (even when the vendor also offers socks5)." />
+
+        <CheckBox x:Name="UseProxyCheckBox"
+                  Grid.Row="2"
+                  Margin="0,16,0,0"
+                  Foreground="#F4F7FB"
+                  Content="Route the Gemini window through a proxy"
+                  Checked="UseProxyCheckBox_Changed"
+                  Unchecked="UseProxyCheckBox_Changed" />
+
+        <Grid x:Name="ProxyFieldsPanel"
+              Grid.Row="3"
+              Margin="24,14,0,0"
+              IsEnabled="{Binding IsChecked, ElementName=UseProxyCheckBox}">
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="96" />
+                <ColumnDefinition Width="*" />
+                <ColumnDefinition Width="10" />
+                <ColumnDefinition Width="72" />
+                <ColumnDefinition Width="86" />
+            </Grid.ColumnDefinitions>
+            <Grid.RowDefinitions>
+                <RowDefinition Height="Auto" />
+                <RowDefinition Height="10" />
+                <RowDefinition Height="Auto" />
+                <RowDefinition Height="10" />
+                <RowDefinition Height="Auto" />
+                <RowDefinition Height="10" />
+                <RowDefinition Height="Auto" />
+            </Grid.RowDefinitions>
+
+            <TextBlock Grid.Row="0"
+                       Grid.Column="0"
+                       VerticalAlignment="Center"
+                       Foreground="#AEB7C5"
+                       FontSize="12"
+                       Text="Type" />
+            <ComboBox x:Name="SchemeComboBox"
+                      Grid.Row="0"
+                      Grid.Column="1"
+                      Height="28"
+                      SelectionChanged="ProxyField_Changed">
+                <ComboBoxItem Content="http" />
+                <ComboBoxItem Content="socks5" />
+            </ComboBox>
+
+            <TextBlock Grid.Row="0"
+                       Grid.Column="3"
+                       VerticalAlignment="Center"
+                       HorizontalAlignment="Right"
+                       Margin="0,0,8,0"
+                       Foreground="#AEB7C5"
+                       FontSize="12"
+                       Text="Port" />
+            <TextBox x:Name="PortTextBox"
+                     Grid.Row="0"
+                     Grid.Column="4"
+                     Height="28"
+                     Padding="8,4"
+                     TextChanged="ProxyField_Changed" />
+
+            <TextBlock Grid.Row="2"
+                       Grid.Column="0"
+                       VerticalAlignment="Center"
+                       Foreground="#AEB7C5"
+                       FontSize="12"
+                       Text="Host" />
+            <TextBox x:Name="HostTextBox"
+                     Grid.Row="2"
+                     Grid.Column="1"
+                     Grid.ColumnSpan="4"
+                     Height="28"
+                     Padding="8,4"
+                     TextChanged="ProxyField_Changed" />
+
+            <TextBlock Grid.Row="4"
+                       Grid.Column="0"
+                       VerticalAlignment="Center"
+                       Foreground="#AEB7C5"
+                       FontSize="12"
+                       Text="Username" />
+            <TextBox x:Name="UsernameTextBox"
+                     Grid.Row="4"
+                     Grid.Column="1"
+                     Grid.ColumnSpan="4"
+                     Height="28"
+                     Padding="8,4"
+                     TextChanged="ProxyField_Changed" />
+
+            <TextBlock Grid.Row="6"
+                       Grid.Column="0"
+                       VerticalAlignment="Center"
+                       Foreground="#AEB7C5"
+                       FontSize="12"
+                       Text="Password" />
+            <PasswordBox x:Name="ProxyPasswordBox"
+                         Grid.Row="6"
+                         Grid.Column="1"
+                         Grid.ColumnSpan="4"
+                         Height="28"
+                         Padding="8,4"
+                         PasswordChanged="ProxyField_Changed" />
+        </Grid>
+
+        <Border x:Name="StatusPanel"
+                Grid.Row="4"
+                Margin="24,14,0,0"
+                Padding="10,8"
+                CornerRadius="6"
+                Background="#1B1F26"
+                BorderBrush="#39404D"
+                BorderThickness="1"
+                Visibility="Collapsed">
+            <TextBlock x:Name="StatusText"
+                       Foreground="#AEB7C5"
+                       FontSize="12"
+                       TextWrapping="Wrap" />
+        </Border>
+
+        <CheckBox x:Name="RememberCheckBox"
+                  Grid.Row="5"
+                  Margin="0,16,0,0"
+                  Foreground="#F4F7FB"
+                  Content="Use this choice every launch and stop asking" />
+
+        <StackPanel Grid.Row="6"
+                    Margin="0,20,0,0"
+                    HorizontalAlignment="Right"
+                    Orientation="Horizontal">
+            <Button x:Name="TestButton"
+                    Width="104"
+                    Height="30"
+                    Content="Test proxy"
+                    Click="TestButton_Click" />
+            <Button x:Name="ContinueWithoutButton"
+                    Width="150"
+                    Height="30"
+                    Margin="8,0,0,0"
+                    Content="Continue without"
+                    Click="ContinueWithoutButton_Click" />
+            <Button x:Name="StartButton"
+                    Width="104"
+                    Height="30"
+                    Margin="8,0,0,0"
+                    Content="Start"
+                    IsDefault="True"
+                    Click="StartButton_Click" />
+        </StackPanel>
+    </Grid>
+</Window>

@@ -1,0 +1,47 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <TargetFramework>net8.0-windows</TargetFramework>
+    <Nullable>enable</Nullable>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <IsPackable>false</IsPackable>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <Compile Include="..\..\src\InterviewGptBridge\Services\AppSettings.cs"
+             Link="Services\AppSettings.cs" />
+    <Compile Include="..\..\src\InterviewGptBridge\Services\WindowsOsCapabilities.cs"
+             Link="Services\WindowsOsCapabilities.cs" />
+    <Compile Include="..\..\src\InterviewGptBridge\Services\ProxyConfiguration.cs"
+             Link="Services\ProxyConfiguration.cs" />
+    <Compile Include="..\..\src\InterviewGptBridge\Services\Socks5AuthBridge.cs"
+             Link="Services\Socks5AuthBridge.cs" />
+    <Compile Include="..\..\src\InterviewGptBridge\Services\ProxySecret.cs"
+             Link="Services\ProxySecret.cs" />
+    <Compile Include="..\..\src\InterviewGptBridge\Services\CaptionHistoryMerger.cs"
+             Link="Services\CaptionHistoryMerger.cs" />
+    <Compile Include="..\..\src\InterviewGptBridge\Services\CaptionSelectionAnchor.cs"
+             Link="Services\CaptionSelectionAnchor.cs" />
+    <Compile Include="..\..\src\InterviewGptBridge\Services\LiveCaptionTextNormalizer.cs"
+             Link="Services\LiveCaptionTextNormalizer.cs" />
+    <Compile Include="..\..\src\InterviewGptBridge\Services\MainWindowAutoScrollLogic.cs"
+             Link="Services\MainWindowAutoScrollLogic.cs" />
+    <Compile Include="..\..\src\InterviewGptBridge\Services\GeminiDomBridge.cs"
+             Link="Services\GeminiDomBridge.cs" />
+    <Compile Include="..\..\src\InterviewGptBridge\Services\SensitiveWindowProtection.cs"
+             Link="Services\SensitiveWindowProtection.cs" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <ProjectReference Include="..\..\src\InterviewGptBridge.Licensing\InterviewGptBridge.Licensing.csproj" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <PackageReference Include="Microsoft.NET.Test.Sdk" Version="17.10.0" />
+    <PackageReference Include="System.Security.Cryptography.ProtectedData" Version="8.0.0" />
+    <PackageReference Include="xunit" Version="2.8.1" />
+    <PackageReference Include="xunit.runner.visualstudio" Version="2.8.1">
+      <PrivateAssets>all</PrivateAssets>
+      <IncludeAssets>runtime; build; native; contentfiles; analyzers; buildtransitive</IncludeAssets>
+    </PackageReference>
+  </ItemGroup>
+</Project>

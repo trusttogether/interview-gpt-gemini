@@ -1,0 +1,436 @@
+<Window x:Class="InterviewGptBridge.SettingsWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        Title="Settings"
+        Width="640"
+        Height="760"
+        SizeToContent="Manual"
+        ResizeMode="NoResize"
+        WindowStartupLocation="CenterOwner"
+        Background="#151922"
+        Foreground="#F4F7FB"
+        Icon="Assets/main_icon.png"
+        ShowInTaskbar="False">
+    <ScrollViewer VerticalScrollBarVisibility="Auto">
+    <Grid Margin="20">
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto" />
+            <RowDefinition Height="Auto" />
+            <RowDefinition Height="Auto" />
+            <RowDefinition Height="Auto" />
+            <RowDefinition Height="Auto" />
+            <RowDefinition Height="Auto" />
+            <RowDefinition Height="Auto" />
+            <RowDefinition Height="Auto" />
+            <RowDefinition Height="Auto" />
+        </Grid.RowDefinitions>
+
+        <TextBlock Grid.Row="0"
+                   FontSize="20"
+                   FontWeight="SemiBold"
+                   Text="Settings" />
+
+        <StackPanel Grid.Row="1"
+                    Margin="0,18,0,0">
+            <TextBlock FontSize="13"
+                       FontWeight="SemiBold"
+                       Foreground="#CAD1DD"
+                       Text="Privacy" />
+
+            <CheckBox x:Name="SensitiveWindowProtectionCheckBox"
+                      Margin="0,14,0,0"
+                      Foreground="#F4F7FB"
+                      Content="Hide this app from screenshots and shared screens"
+                      Checked="SensitiveWindowProtectionCheckBox_Changed"
+                      Unchecked="SensitiveWindowProtectionCheckBox_Changed" />
+
+            <TextBlock Margin="24,6,0,0"
+                       Foreground="#AEB7C5"
+                       FontSize="12"
+                       TextWrapping="Wrap"
+                       Text="Keeps the app out of screenshots and out of screen sharing in Teams, Zoom, and Meet. Off by default on Windows 10 (turn on only if you need it). On Windows 11 it starts on. This uses supported Windows APIs and cannot block every remote-access or driver-level capture method." />
+
+            <Border x:Name="SensitiveProtectionStatusPanel"
+                    Margin="24,12,0,0"
+                    Padding="10,8"
+                    CornerRadius="6"
+                    Background="#263325"
+                    BorderBrush="#4D8A4A"
+                    BorderThickness="1"
+                    Visibility="Collapsed">
+                <TextBlock x:Name="SensitiveProtectionStatusText"
+                           Foreground="#D9F7D7"
+                           FontSize="12"
+                           TextWrapping="Wrap" />
+            </Border>
+        </StackPanel>
+
+        <StackPanel Grid.Row="2"
+                    Margin="0,18,0,0">
+            <TextBlock FontSize="13"
+                       FontWeight="SemiBold"
+                       Foreground="#CAD1DD"
+                       Text="Main Window" />
+
+            <CheckBox x:Name="MainWindowAutoScrollCheckBox"
+                      Margin="0,14,0,0"
+                      Foreground="#F4F7FB"
+                      Content="Auto-scroll the answer to the question being asked"
+                      Checked="MainWindowAutoScrollCheckBox_Changed"
+                      Unchecked="MainWindowAutoScrollCheckBox_Changed" />
+
+            <TextBlock Margin="24,6,0,0"
+                       Foreground="#AEB7C5"
+                       FontSize="12"
+                       TextWrapping="Wrap"
+                       Text="Listens through the microphone and scrolls the Gemini answer to match what is being said. Off by default so first launch stays light. Turning it on downloads a local speech model (~130MB) once." />
+        </StackPanel>
+
+        <StackPanel Grid.Row="3"
+                    Margin="0,18,0,0">
+            <TextBlock FontSize="13"
+                       FontWeight="SemiBold"
+                       Foreground="#CAD1DD"
+                       Text="Network" />
+
+            <TextBlock x:Name="ProxyStatusText"
+                       Margin="0,10,0,0"
+                       Foreground="#AEB7C5"
+                       FontSize="12"
+                       TextWrapping="Wrap" />
+
+            <Button Margin="0,10,0,0"
+                    Width="140"
+                    Height="30"
+                    HorizontalAlignment="Left"
+                    Content="Configure proxy"
+                    Click="ConfigureProxyButton_Click" />
+        </StackPanel>
+
+        <StackPanel Grid.Row="4"
+                    Margin="0,18,0,0">
+            <TextBlock FontSize="13"
+                       FontWeight="SemiBold"
+                       Foreground="#CAD1DD"
+                       Text="Caption + Main Opacity" />
+
+            <Grid Margin="0,12,0,0">
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="150" />
+                    <ColumnDefinition Width="*" />
+                    <ColumnDefinition Width="48" />
+                </Grid.ColumnDefinitions>
+                <Grid.RowDefinitions>
+                    <RowDefinition Height="0" />
+                    <RowDefinition Height="0" />
+                    <RowDefinition Height="Auto" />
+                </Grid.RowDefinitions>
+
+                <TextBlock Grid.Row="0"
+                           Grid.Column="0"
+                           VerticalAlignment="Center"
+                           Foreground="#AEB7C5"
+                           FontSize="12"
+                           Visibility="Collapsed"
+                           Text="Main window" />
+                <Slider x:Name="MainWindowOpacitySlider"
+                        Grid.Row="0"
+                        Grid.Column="1"
+                        VerticalAlignment="Center"
+                        Minimum="0"
+                        Maximum="100"
+                        TickFrequency="1"
+                        Visibility="Collapsed"
+                        ValueChanged="MainWindowOpacitySlider_ValueChanged" />
+                <TextBlock x:Name="MainWindowOpacityText"
+                           Grid.Row="0"
+                           Grid.Column="2"
+                           VerticalAlignment="Center"
+                           HorizontalAlignment="Right"
+                           Foreground="#AEB7C5"
+                           Visibility="Collapsed"
+                           FontSize="12" />
+
+                <TextBlock Grid.Row="2"
+                           Grid.Column="0"
+                           VerticalAlignment="Center"
+                           Foreground="#AEB7C5"
+                           FontSize="12"
+                           Text="Caption bridge" />
+                <Slider x:Name="CaptionWindowOpacitySlider"
+                        Grid.Row="2"
+                        Grid.Column="1"
+                        VerticalAlignment="Center"
+                        Minimum="0"
+                        Maximum="100"
+                        TickFrequency="1"
+                        ValueChanged="CaptionWindowOpacitySlider_ValueChanged" />
+                <TextBlock x:Name="CaptionWindowOpacityText"
+                           Grid.Row="2"
+                           Grid.Column="2"
+                           VerticalAlignment="Center"
+                           HorizontalAlignment="Right"
+                           Foreground="#AEB7C5"
+                           FontSize="12" />
+            </Grid>
+
+            <CheckBox x:Name="MainWindowClickThroughCheckBox"
+                      Margin="150,12,0,0"
+                      Foreground="#F4F7FB"
+                      Content="Main window click-through"
+                      Visibility="Collapsed"
+                      Checked="MainWindowClickThroughCheckBox_Changed"
+                      Unchecked="MainWindowClickThroughCheckBox_Changed" />
+        </StackPanel>
+
+        <StackPanel Grid.Row="5"
+                    Margin="0,18,0,0">
+            <TextBlock FontSize="13"
+                       FontWeight="SemiBold"
+                       Foreground="#CAD1DD"
+                       Text="Caption Bridge" />
+
+            <CheckBox x:Name="CaptionAlwaysAboveMainCheckBox"
+                      Margin="0,14,0,0"
+                      Foreground="#F4F7FB"
+                      Content="Always over main window"
+                      Checked="CaptionAlwaysAboveMainCheckBox_Changed"
+                      Unchecked="CaptionAlwaysAboveMainCheckBox_Changed" />
+        </StackPanel>
+
+        <StackPanel Grid.Row="6"
+                    Margin="0,18,0,0">
+            <TextBlock FontSize="13"
+                       FontWeight="SemiBold"
+                       Foreground="#CAD1DD"
+                       Text="Hotkeys" />
+
+            <Grid Margin="0,12,0,0">
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="230" />
+                    <ColumnDefinition Width="*" />
+                </Grid.ColumnDefinitions>
+                <Grid.RowDefinitions>
+                    <RowDefinition Height="Auto" />
+                    <RowDefinition Height="8" />
+                    <RowDefinition Height="Auto" />
+                    <RowDefinition Height="8" />
+                    <RowDefinition Height="Auto" />
+                    <RowDefinition Height="8" />
+                    <RowDefinition Height="Auto" />
+                    <RowDefinition Height="8" />
+                    <RowDefinition Height="Auto" />
+                    <RowDefinition Height="8" />
+                    <RowDefinition Height="Auto" />
+                    <RowDefinition Height="8" />
+                    <RowDefinition Height="Auto" />
+                    <RowDefinition Height="8" />
+                    <RowDefinition Height="Auto" />
+                    <RowDefinition Height="8" />
+                    <RowDefinition Height="Auto" />
+                    <RowDefinition Height="8" />
+                    <RowDefinition Height="Auto" />
+                    <RowDefinition Height="8" />
+                    <RowDefinition Height="Auto" />
+                    <RowDefinition Height="8" />
+                    <RowDefinition Height="Auto" />
+                    <RowDefinition Height="8" />
+                    <RowDefinition Height="Auto" />
+                </Grid.RowDefinitions>
+
+                <TextBlock Grid.Row="0"
+                           Grid.Column="0"
+                           VerticalAlignment="Center"
+                           Foreground="#AEB7C5"
+                           FontSize="12"
+                           Text="Toggle caption dialog" />
+                <TextBox x:Name="ToggleOverlayHotKeyTextBox"
+                         Grid.Row="0"
+                         Grid.Column="1"
+                         Height="28"
+                         Padding="8,4"
+                         PreviewKeyDown="HotKeyTextBox_PreviewKeyDown" />
+
+                <TextBlock Grid.Row="2"
+                           Grid.Column="0"
+                           VerticalAlignment="Center"
+                           Foreground="#AEB7C5"
+                           FontSize="12"
+                           Text="Toggle main window" />
+                <TextBox x:Name="ToggleMainWindowHotKeyTextBox"
+                         Grid.Row="2"
+                         Grid.Column="1"
+                         Height="28"
+                         Padding="8,4"
+                         PreviewKeyDown="HotKeyTextBox_PreviewKeyDown" />
+
+                <TextBlock Grid.Row="4"
+                           Grid.Column="0"
+                           VerticalAlignment="Center"
+                           Foreground="#AEB7C5"
+                           FontSize="12"
+                           Text="Toggle all windows" />
+                <TextBox x:Name="ToggleAllWindowsHotKeyTextBox"
+                         Grid.Row="4"
+                         Grid.Column="1"
+                         Height="28"
+                         Padding="8,4"
+                         PreviewKeyDown="HotKeyTextBox_PreviewKeyDown" />
+
+                <TextBlock Grid.Row="6"
+                           Grid.Column="0"
+                           VerticalAlignment="Center"
+                           Foreground="#AEB7C5"
+                           FontSize="12"
+                           Visibility="Collapsed"
+                           Text="Main click-through" />
+                <TextBox x:Name="ToggleMainClickThroughHotKeyTextBox"
+                         Grid.Row="6"
+                         Grid.Column="1"
+                         Height="28"
+                         Padding="8,4"
+                         Visibility="Collapsed"
+                         PreviewKeyDown="HotKeyTextBox_PreviewKeyDown" />
+
+                <TextBlock Grid.Row="8"
+                           Grid.Column="0"
+                           VerticalAlignment="Center"
+                           Foreground="#AEB7C5"
+                           FontSize="12"
+                           Text="Caption click-through" />
+                <TextBox x:Name="ToggleCaptionClickThroughHotKeyTextBox"
+                         Grid.Row="8"
+                         Grid.Column="1"
+                         Height="28"
+                         Padding="8,4"
+                         PreviewKeyDown="HotKeyTextBox_PreviewKeyDown" />
+
+                <TextBlock Grid.Row="10"
+                           Grid.Column="0"
+                           VerticalAlignment="Center"
+                           Foreground="#AEB7C5"
+                           FontSize="12"
+                           Visibility="Collapsed"
+                           Text="Main opacity up" />
+                <TextBox x:Name="IncreaseMainOpacityHotKeyTextBox"
+                         Grid.Row="10"
+                         Grid.Column="1"
+                         Height="28"
+                         Padding="8,4"
+                         Visibility="Collapsed"
+                         PreviewKeyDown="HotKeyTextBox_PreviewKeyDown" />
+
+                <TextBlock Grid.Row="12"
+                           Grid.Column="0"
+                           VerticalAlignment="Center"
+                           Foreground="#AEB7C5"
+                           FontSize="12"
+                           Visibility="Collapsed"
+                           Text="Main opacity down" />
+                <TextBox x:Name="DecreaseMainOpacityHotKeyTextBox"
+                         Grid.Row="12"
+                         Grid.Column="1"
+                         Height="28"
+                         Padding="8,4"
+                         Visibility="Collapsed"
+                         PreviewKeyDown="HotKeyTextBox_PreviewKeyDown" />
+
+                <TextBlock Grid.Row="14"
+                           Grid.Column="0"
+                           VerticalAlignment="Center"
+                           Foreground="#AEB7C5"
+                           FontSize="12"
+                           Text="Caption opacity up" />
+                <TextBox x:Name="IncreaseCaptionOpacityHotKeyTextBox"
+                         Grid.Row="14"
+                         Grid.Column="1"
+                         Height="28"
+                         Padding="8,4"
+                         PreviewKeyDown="HotKeyTextBox_PreviewKeyDown" />
+
+                <TextBlock Grid.Row="16"
+                           Grid.Column="0"
+                           VerticalAlignment="Center"
+                           Foreground="#AEB7C5"
+                           FontSize="12"
+                           Text="Caption opacity down" />
+                <TextBox x:Name="DecreaseCaptionOpacityHotKeyTextBox"
+                         Grid.Row="16"
+                         Grid.Column="1"
+                         Height="28"
+                         Padding="8,4"
+                         PreviewKeyDown="HotKeyTextBox_PreviewKeyDown" />
+
+                <TextBlock Grid.Row="18"
+                           Grid.Column="0"
+                           VerticalAlignment="Center"
+                           Foreground="#AEB7C5"
+                           FontSize="12"
+                           Text="Caption font size up" />
+                <TextBox x:Name="IncreaseCaptionFontSizeHotKeyTextBox"
+                         Grid.Row="18"
+                         Grid.Column="1"
+                         Height="28"
+                         Padding="8,4"
+                         PreviewKeyDown="HotKeyTextBox_PreviewKeyDown" />
+
+                <TextBlock Grid.Row="20"
+                           Grid.Column="0"
+                           VerticalAlignment="Center"
+                           Foreground="#AEB7C5"
+                           FontSize="12"
+                           Text="Caption font size down" />
+                <TextBox x:Name="DecreaseCaptionFontSizeHotKeyTextBox"
+                         Grid.Row="20"
+                         Grid.Column="1"
+                         Height="28"
+                         Padding="8,4"
+                         PreviewKeyDown="HotKeyTextBox_PreviewKeyDown" />
+
+                <TextBlock Grid.Row="22"
+                           Grid.Column="0"
+                           VerticalAlignment="Center"
+                           Foreground="#AEB7C5"
+                           FontSize="12"
+                           Text="Caption always over main" />
+                <TextBox x:Name="ToggleCaptionAboveMainHotKeyTextBox"
+                         Grid.Row="22"
+                         Grid.Column="1"
+                         Height="28"
+                         Padding="8,4"
+                         PreviewKeyDown="HotKeyTextBox_PreviewKeyDown" />
+
+                <TextBlock Grid.Row="24"
+                           Grid.Column="0"
+                           VerticalAlignment="Center"
+                           Foreground="#AEB7C5"
+                           FontSize="12"
+                           Text="Capture protection" />
+                <TextBox x:Name="ToggleCaptureProtectionHotKeyTextBox"
+                         Grid.Row="24"
+                         Grid.Column="1"
+                         Height="28"
+                         Padding="8,4"
+                         PreviewKeyDown="HotKeyTextBox_PreviewKeyDown" />
+            </Grid>
+        </StackPanel>
+
+        <TextBlock Grid.Row="7"
+                   Margin="0,18,0,0"
+                   Foreground="#AEB7C5"
+                   FontSize="12"
+                   TextWrapping="Wrap"
+                   Text="This feature uses documented operating-system APIs only. It does not detect, interfere with, bypass, disable, or conceal activity from remote-session tools, monitoring software, endpoint security tools, administrators, or operating-system security controls." />
+
+        <StackPanel Grid.Row="8"
+                    Margin="0,20,0,0"
+                    HorizontalAlignment="Right"
+                    Orientation="Horizontal">
+            <Button Width="84"
+                    Height="30"
+                    Content="Close"
+                    Click="CloseButton_Click" />
+        </StackPanel>
+    </Grid>
+    </ScrollViewer>
+</Window>
